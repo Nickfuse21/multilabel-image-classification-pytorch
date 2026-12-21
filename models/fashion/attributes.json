@@ -1,0 +1,67 @@
+[
+  {
+    "name": "footwear",
+    "prompt": "shoes, sandals or flip flops",
+    "negative": "clothing or accessories"
+  },
+  {
+    "name": "topwear",
+    "prompt": "a shirt, t-shirt, top or kurta",
+    "negative": "shoes, trousers or accessories"
+  },
+  {
+    "name": "bottomwear",
+    "prompt": "trousers, jeans, shorts or a skirt",
+    "negative": "a shirt, shoes or accessories"
+  },
+  {
+    "name": "bag",
+    "prompt": "a handbag, backpack or wallet",
+    "negative": "clothing or shoes"
+  },
+  {
+    "name": "watch",
+    "prompt": "a wrist watch",
+    "negative": "clothing or shoes"
+  },
+  {
+    "name": "eyewear",
+    "prompt": "sunglasses",
+    "negative": "clothing or shoes"
+  },
+  {
+    "name": "for_women",
+    "prompt": "an item for women",
+    "negative": "an item for men"
+  },
+  {
+    "name": "sportswear",
+    "prompt": "sportswear",
+    "negative": "everyday or formal wear"
+  },
+  {
+    "name": "ethnic",
+    "prompt": "traditional Indian ethnic wear",
+    "negative": "western wear"
+  },
+  {
+    "name": "formal",
+    "prompt": "formal wear",
+    "negative": "casual wear"
+  },
+  {
+    "name": "black",
+    "prompt": "a black item",
+    "negative": "a colourful item"
+  },
+  {
+    "name": "white",
+    "prompt": "a white item",
+    "negative": "a dark or colourful item"
+  },
+  {
+    "name": "blue",
+    "prompt": "a blue item",
+    "negative": "an item that is not blue"
+  }
+]

@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.cache/
+.pytest_cache/
+.ruff_cache/
+models/*/embeddings.npz
+models/*/oof.npy
+corrections.csv

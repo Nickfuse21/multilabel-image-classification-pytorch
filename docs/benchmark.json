@@ -1,0 +1,140 @@
+{
+  "dataset": "ashraq/fashion-product-images-small, 3,000 random products",
+  "backbone": "google/siglip2-base-patch16-224",
+  "mean": {
+    "positive_rate": 0.146,
+    "described_ap": 0.782,
+    "trained_ap": 0.916,
+    "auto_share": 0.892,
+    "auto_accuracy": 0.991,
+    "unknown40_masked_ap": 0.911,
+    "unknown40_as_absent_ap": 0.882
+  },
+  "audit": {
+    "flipped_labels": 3080,
+    "flagged": 4314,
+    "precision_top_100": 0.91,
+    "precision_top_1000": 0.94,
+    "precision_all": 0.579,
+    "recall_all": 0.811
+  },
+  "attributes": {
+    "footwear": {
+      "positive_rate": 0.203,
+      "described_ap": 0.999,
+      "trained_ap": 1.0,
+      "auto_share": 1.0,
+      "auto_accuracy": 1.0,
+      "unknown40_masked_ap": 1.0,
+      "unknown40_as_absent_ap": 0.999
+    },
+    "topwear": {
+      "positive_rate": 0.355,
+      "described_ap": 0.978,
+      "trained_ap": 0.994,
+      "auto_share": 1.0,
+      "auto_accuracy": 0.986,
+      "unknown40_masked_ap": 0.995,
+      "unknown40_as_absent_ap": 0.978
+    },
+    "bottomwear": {
+      "positive_rate": 0.061,
+      "described_ap": 0.808,
+      "trained_ap": 0.983,
+      "auto_share": 1.0,
+      "auto_accuracy": 0.997,
+      "unknown40_masked_ap": 0.961,
+      "unknown40_as_absent_ap": 0.97
+    },
+    "bag": {
+      "positive_rate": 0.064,
+      "described_ap": 0.814,
+      "trained_ap": 0.966,
+      "auto_share": 1.0,
+      "auto_accuracy": 0.995,
+      "unknown40_masked_ap": 0.977,
+      "unknown40_as_absent_ap": 0.958
+    },
+    "watch": {
+      "positive_rate": 0.056,
+      "described_ap": 0.996,
+      "trained_ap": 0.994,
+      "auto_share": 1.0,
+      "auto_accuracy": 0.999,
+      "unknown40_masked_ap": 0.995,
+      "unknown40_as_absent_ap": 0.985
+    },
+    "eyewear": {
+      "positive_rate": 0.024,
+      "described_ap": 0.982,
+      "trained_ap": 0.994,
+      "auto_share": 1.0,
+      "auto_accuracy": 1.0,
+      "unknown40_masked_ap": 0.999,
+      "unknown40_as_absent_ap": 0.976
+    },
+    "for_women": {
+      "positive_rate": 0.42,
+      "described_ap": 0.969,
+      "trained_ap": 0.982,
+      "auto_share": 0.962,
+      "auto_accuracy": 0.961,
+      "unknown40_masked_ap": 0.979,
+      "unknown40_as_absent_ap": 0.955
+    },
+    "sportswear": {
+      "positive_rate": 0.09,
+      "described_ap": 0.577,
+      "trained_ap": 0.753,
+      "auto_share": 0.7,
+      "auto_accuracy": 0.993,
+      "unknown40_masked_ap": 0.726,
+      "unknown40_as_absent_ap": 0.693
+    },
+    "ethnic": {
+      "positive_rate": 0.07,
+      "described_ap": 0.542,
+      "trained_ap": 0.944,
+      "auto_share": 0.961,
+      "auto_accuracy": 0.993,
+      "unknown40_masked_ap": 0.945,
+      "unknown40_as_absent_ap": 0.913
+    },
+    "formal": {
+      "positive_rate": 0.056,
+      "described_ap": 0.31,
+      "trained_ap": 0.763,
+      "auto_share": 0.839,
+      "auto_accuracy": 0.997,
+      "unknown40_masked_ap": 0.767,
+      "unknown40_as_absent_ap": 0.74
+    },
+    "black": {
+      "positive_rate": 0.212,
+      "described_ap": 0.801,
+      "trained_ap": 0.886,
+      "auto_share": 0.759,
+      "auto_accuracy": 0.98,
+      "unknown40_masked_ap": 0.87,
+      "unknown40_as_absent_ap": 0.803
+    },
+    "white": {
+      "positive_rate": 0.128,
+      "described_ap": 0.613,
+      "trained_ap": 0.806,
+      "auto_share": 0.703,
+      "auto_accuracy": 0.989,
+      "unknown40_masked_ap": 0.795,
+      "unknown40_as_absent_ap": 0.732
+    },
+    "blue": {
+      "positive_rate": 0.159,
+      "described_ap": 0.771,
+      "trained_ap": 0.841,
+      "auto_share": 0.676,
+      "auto_accuracy": 0.987,
+      "unknown40_masked_ap": 0.838,
+      "unknown40_as_absent_ap": 0.77
+    }
+  }
+}

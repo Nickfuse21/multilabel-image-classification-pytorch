@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog tagger</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Catalog tagger</div>
+  <nav>
+    <button class="tab on" data-view="tag">Tag products</button>
+    <button class="tab" data-view="audit">Audit labels</button>
+    <a href="/docs">API</a>
+  </nav>
+</header>
+
+<section class="view" id="view-tag">
+  <div class="intro">
+    <h1>Attributes for every product photo, and a clear line between sure and unsure.</h1>
+    <p class="lede">Tags the model is at least 95% sure of are filled in. The rest are marked for a person, so nothing doubtful reaches the storefront.</p>
+  </div>
+  <div class="tagger">
+    <aside>
+      <label class="drop" id="drop">
+        <input type="file" id="files" accept="image/*" multiple hidden>
+        <strong>Choose product photos</strong><span>or drop up to 50 here</span>
+      </label>
+      <h3>Describe your own attributes</h3>
+      <textarea id="describe" rows="4" placeholder="floral: a floral print garment vs a plain garment&#10;sleeveless: a sleeveless top or dress"></textarea>
+      <p class="note">One per line, <code>name: description</code>, optionally <code>vs</code> what it is not. No labels needed; these are shown as suggestions.</p>
+      <h3>Trained attributes</h3>
+      <table class="model"><thead><tr><th>Attribute</th><th class="num">AP</th><th class="num">Auto</th></tr></thead><tbody id="modelRows"></tbody></table>
+      <p class="note" id="modelNote"></p>
+    </aside>
+    <div>
+      <div class="bar" id="summary" hidden></div>
+      <div class="grid" id="results"><div class="empty">Results appear here.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-audit" hidden>
+  <div class="intro">
+    <h1>Before you train on a catalog, check what its labels actually say.</h1>
+    <p class="lede" id="auditLede"></p>
+  </div>
+  <div class="stats" id="auditStats"></div>
+  <h2>Same photo, different labels</h2>
+  <p class="note">Near-identical images whose labels contradict each other. At least one side is wrong.</p>
+  <div id="dups"></div>
+  <h2>Labels the model contradicts</h2>
+  <p class="note" id="suspectNote"></p>
+  <div id="suspects"></div>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

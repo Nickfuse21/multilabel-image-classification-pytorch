@@ -1,0 +1,16 @@
+[project]
+name = "catalog-tagger"
+version = "2.0.0"
+description = "Product attribute tagging that copes with missing and contradictory labels"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]  # the formatter owns line length
