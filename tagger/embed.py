@@ -22,6 +22,14 @@ def _unit(x: np.ndarray) -> np.ndarray:
     return x / np.maximum(np.linalg.norm(x, axis=-1, keepdims=True), 1e-9)
 
 
+def on_white(im: Image.Image) -> Image.Image:
+    """RGB with transparent areas white. A plain convert shows the hidden colour, usually black."""
+    if im.mode in ("RGBA", "LA", "PA") or "transparency" in im.info:
+        im = im.convert("RGBA")
+        return Image.alpha_composite(Image.new("RGBA", im.size, "white"), im).convert("RGB")
+    return im.convert("RGB")
+
+
 class Embedder:
     def __init__(self, backbone: str = DEFAULT_BACKBONE, device: str = "cpu", batch_size: int = 32) -> None:
         import torch
@@ -45,7 +53,7 @@ class Embedder:
         vecs = []
         with self.torch.no_grad():
             for i in range(0, len(images), self.batch_size):
-                batch = [im.convert("RGB") for im in images[i : i + self.batch_size]]
+                batch = [on_white(im) for im in images[i : i + self.batch_size]]
                 inputs = self.processor(images=batch, return_tensors="pt").to(self.device)
                 vecs.append(self._features(self.model.get_image_features(**inputs)).float().cpu().numpy())
         return _unit(np.concatenate(vecs)) if vecs else np.zeros((0, 768), np.float32)

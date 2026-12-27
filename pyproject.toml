@@ -1,6 +1,6 @@
 [project]
 name = "catalog-tagger"
-version = "2.0.0"
+version = "2.1.0"
 description = "Product attribute tagging that copes with missing and contradictory labels"
 requires-python = ">=3.10"
 

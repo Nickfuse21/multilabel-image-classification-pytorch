@@ -2,6 +2,8 @@
 
 python -m tagger train labels.txt images/ --out models/catalog [--schema attributes.json]
 python -m tagger tag photos/ --model models/fashion --csv tags.csv
+python -m tagger shopify products_export.csv --out tags_import.csv --review review.csv
+python -m tagger shopify-review review.csv --out reviewed_import.csv
 python -m tagger apply-corrections labels.txt corrections.csv --out labels.fixed.txt
 python -m tagger serve
 """
@@ -69,6 +71,70 @@ def cmd_tag(a) -> int:
     return 0
 
 
+def _renames(pairs: list[str]) -> dict[str, str]:
+    out = {}
+    for pair in pairs:
+        name, sep, tag = pair.partition("=")
+        if not sep or not name.strip() or not tag.strip() or "," in tag:
+            raise ValueError(f"--rename looks like for_women=Women, got {pair!r}")
+        out[name.strip()] = tag.strip()
+    return out
+
+
+def cmd_shopify(a) -> int:
+    from tagger.shopify import read_export, tag_export
+
+    try:
+        rename = _renames(a.rename)
+        read_export(a.export)  # before the model loads, so a wrong file fails at once
+    except (OSError, ValueError) as e:
+        print(e, file=sys.stderr)
+        return 2
+    if len({Path(p).resolve() for p in (a.export, a.out, a.review)}) < 3:
+        print("the export, --out and --review have to be three different files", file=sys.stderr)
+        return 2
+
+    from tagger.embed import Embedder
+    from tagger.service import TaggingService
+
+    service = TaggingService(Path(a.model), Embedder())
+    if unknown := set(rename) - set(service.tagger.attributes) - {d.name for d in service.described}:
+        print(f"--rename: the model has no attribute {', '.join(sorted(unknown))}", file=sys.stderr)
+        return 2
+    r = tag_export(
+        a.export,
+        a.out,
+        a.review,
+        service,
+        rename,
+        progress=lambda done, n: print(f"\r{done} of {n} products", end="", file=sys.stderr, flush=True),
+    )
+    print(file=sys.stderr)
+    print(f"{r.added} tags added to {r.changed} of {r.products} products -> {a.out}")
+    print(f"{r.review} tags for a person to decide -> {a.review}")
+    if r.no_image:
+        print(f"{r.no_image} products have no image and were left alone")
+    if r.failed:
+        print(f"{len(r.failed)} images could not be read; those products were left alone:")
+        for handle, error in r.failed[:20]:
+            print(f"  {handle}: {error}")
+        if len(r.failed) > 20:
+            print(f"  and {len(r.failed) - 20} more")
+    return 0
+
+
+def cmd_shopify_review(a) -> int:
+    from tagger.shopify import apply_review
+
+    try:
+        n = apply_review(a.review, a.out)
+    except (OSError, ValueError) as e:
+        print(e, file=sys.stderr)
+        return 2
+    print(f"{n} products changed -> {a.out}")
+    return 0
+
+
 def cmd_fix(a) -> int:
     from tagger.data import read_labels
 
@@ -114,6 +180,19 @@ def main(argv=None) -> int:
     g.add_argument("--model", default="models/fashion")
     g.add_argument("--csv")
     g.set_defaults(fn=cmd_tag)
+    h = sub.add_parser("shopify", help="tag a Shopify product export and write a file to import back")
+    h.add_argument("export", help="CSV from Products > Export")
+    h.add_argument("--out", default="tags_import.csv")
+    h.add_argument("--review", default="review.csv", help="tags for a person to decide")
+    h.add_argument("--model", default="models/fashion")
+    h.add_argument(
+        "--rename", action="append", default=[], metavar="ATTRIBUTE=TAG", help="tag to use for an attribute (repeat)"
+    )
+    h.set_defaults(fn=cmd_shopify)
+    v = sub.add_parser("shopify-review", help="turn a filled-in review file into a file to import")
+    v.add_argument("review")
+    v.add_argument("--out", default="reviewed_import.csv")
+    v.set_defaults(fn=cmd_shopify_review)
     c = sub.add_parser("apply-corrections", help="write a labels file with reviewer decisions applied")
     c.add_argument("labels")
     c.add_argument("corrections")

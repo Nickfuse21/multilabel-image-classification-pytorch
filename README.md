@@ -26,6 +26,8 @@ queue, instead of one global threshold that is either too timid or too sloppy.
 - **Tags by description.** Write `floral: a floral print garment vs a plain garment`
   and get suggestions immediately, before anyone labels anything (SigLIP 2
   image-text embeddings).
+- **Works on a Shopify export.** Reads the product CSV, tags each product's first
+  photo, and writes a file to import back that keeps the tags already there.
 - **Audits the labels.** Finds near-duplicate photos with contradicting labels, and
   labels that a model which never saw the image confidently disagrees with.
   Ranked, so a reviewer works down a short list, and every decision is recorded
@@ -110,6 +112,29 @@ TAGGER_MODEL=models/mine TAGGER_AUDIT=models/mine TAGGER_IMAGES=photos python -m
 python -m tagger apply-corrections labels.csv corrections.csv --images photos --out labels.fixed.txt
 ```
 
+### A Shopify catalog
+
+```bash
+# Products > Export in the Shopify admin gives products_export.csv
+python -m tagger shopify products_export.csv --out tags_import.csv --review review.csv \
+    --rename for_women=Women --rename ethnic="Ethnic wear"
+
+# fill in the Decision column of review.csv (yes / no), then
+python -m tagger shopify-review review.csv --out reviewed_import.csv
+```
+
+Import each file under Products > Import with "Overwrite products with matching
+handles" ticked, the reviewed file after the first one. Shopify overwrites every column
+an import file contains, so these hold only title, handle and tags. Tags a product
+already has are kept, and products whose tags do not change are left out.
+
+`review.csv` lists the tags the model is not sure of, and tags the store has but the
+photo contradicts; answering "no" to one of those removes it. Import soon after
+exporting: a tag added in the admin in between would be overwritten. Products without
+an image, or whose image cannot be downloaded, are left alone and listed.
+
+### Attribute descriptions
+
 `attributes.json` is optional; it describes attributes in words so they can be
 tagged without labels:
 
@@ -161,6 +186,7 @@ tagger/
   audit.py      duplicates, suspects, fills
   pipeline.py   train + audit in one step
   service.py    tagging for new images
+  shopify.py    product export in, import file and review file out
   api.py        HTTP API and web app
 scripts/fashion_benchmark.py
 web/            the web app (no build step)
